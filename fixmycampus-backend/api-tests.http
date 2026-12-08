@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:8080
+@token = REPLACE_WITH_JWT_TOKEN
+
+### 1. Register Student
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Aarav Sharma",
+  "email": "aarav.student@campus.edu",
+  "password": "Password123!",
+  "role": "STUDENT",
+  "registrationOrEmployeeId": "STU2026001",
+  "phone": "9876543210"
+}
+
+### 2. Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "aarav.student@campus.edu",
+  "password": "Password123!"
+}
+
+### 3. Create Complaint (JSON)
+POST {{baseUrl}}/api/complaints
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Leaking water pipe in Lab 2",
+  "description": "Water is leaking near the sink in Chemistry Lab 2.",
+  "category": "PLUMBING"
+}
+
+### 4. Get My Complaints
+GET {{baseUrl}}/api/complaints/my
+Authorization: Bearer {{token}}
+
+### 5. Get Notifications
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
