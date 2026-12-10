@@ -31,13 +31,27 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
                 .authorizeHttpRequests(auth -> auth
+                        // Public frontend files
+                        .requestMatchers("/", "/index.html", "/app.css").permitAll()
+
+                        // Public authentication APIs
                         .requestMatchers("/api/auth/**").permitAll()
+
+                        // Public QR location API
                         .requestMatchers(HttpMethod.GET, "/api/locations/qr/**").permitAll()
+
+                        // Admin APIs
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                        // Staff APIs
                         .requestMatchers("/api/staff/**").hasAnyRole("MAINTENANCE_STAFF", "ADMIN")
+
+                        // All remaining APIs require authentication
                         .anyRequest().authenticated()
                 )
+
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 

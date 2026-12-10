@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixMyCampus | Smart Campus Management</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- AUTHENTICATION PAGE -->
+<section id="authPage" class="auth-page">
+    <div class="auth-left">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-building"></i></div>
+            <span>FixMy<span class="brand-highlight">Campus</span></span>
+        </div>
+
+        <div class="auth-hero">
+            <span class="hero-tag"><i class="fas fa-bolt"></i> SMART CAMPUS SOLUTIONS</span>
+            <h1>A better campus<br>starts with <span>you.</span></h1>
+            <p>Report campus issues, track their progress, and help make your college a cleaner, safer, smarter place.</p>
+
+            <div class="hero-features">
+                <div><i class="fas fa-check-circle"></i> Easy issue reporting</div>
+                <div><i class="fas fa-check-circle"></i> Real-time complaint tracking</div>
+                <div><i class="fas fa-check-circle"></i> Faster campus maintenance</div>
+            </div>
+        </div>
+
+        <div class="auth-footer">© 2026 FixMyCampus. Smart campus, happy campus.</div>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-card">
+
+            <div id="loginForm">
+                <div class="auth-heading">
+                    <span class="small-label">WELCOME BACK</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your details to access your campus dashboard.</p>
+                </div>
+
+                <form onsubmit="login(event)">
+                    <label>Email Address</label>
+                    <div class="input-box">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="you@college.edu" required>
+                    </div>
+
+                    <label>Password</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <i class="fas fa-eye password-eye" onclick="togglePassword('loginPassword',this)"></i>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Sign In <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <a onclick="showRegister()">Create account</a>
+                </div>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <div class="auth-heading">
+                    <span class="small-label">JOIN FIXMYCAMPUS</span>
+                    <h2>Create your account</h2>
+                    <p>Register to start reporting campus issues.</p>
+                </div>
+
+                <form onsubmit="register(event)">
+                    <label>Full Name</label>
+                    <div class="input-box">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" placeholder="Your full name" required>
+                    </div>
+
+                    <label>Email Address</label>
+                    <div class="input-box">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="you@college.edu" required>
+                    </div>
+
+                    <label>Registration / Employee ID</label>
+                    <div class="input-box">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="regId" placeholder="College ID">
+                    </div>
+
+                    <label>Phone Number</label>
+                    <div class="input-box">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="regPhone" placeholder="Phone number">
+                    </div>
+
+                    <label>Account Role</label>
+                    <div class="input-box">
+                        <i class="fas fa-user-tag"></i>
+                        <select id="regRole">
+                            <option value="STUDENT">Student</option>
+                            <option value="FACULTY">Faculty</option>
+                        </select>
+                    </div>
+
+                    <label>Password</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Create Account <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a onclick="showLogin()">Sign in</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<section id="appPage" class="app-page hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fas fa-building"></i></div>
+            <span>FixMy<span class="brand-highlight">Campus</span></span>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav>
+            <a class="nav-link active" onclick="showSection('dashboard',this)">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+
+            <a class="nav-link" onclick="showSection('complaints',this)">
+                <i class="fas fa-clipboard-list"></i> My Complaints
+            </a>
+
+            <a class="nav-link" onclick="showSection('report',this)">
+                <i class="fas fa-plus-circle"></i> Report an Issue
+            </a>
+
+            <a class="nav-link" onclick="showSection('profile',this)">
+                <i class="fas fa-user-circle"></i> My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fas fa-headset"></i></div>
+                <h4>Need assistance?</h4>
+                <p>Report your campus concern and we'll help you track it.</p>
+                <button onclick="showSection('report')">Report an issue</button>
+            </div>
+
+            <a class="nav-link logout-link" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h3 id="pageTitle">Dashboard</h3>
+                    <p>Manage your campus concerns in one place.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-chip">
+                    <i class="far fa-calendar-alt"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">H</div>
+                    <div class="user-info">
+                        <strong id="userName">User</strong>
+                        <span id="userRole">Student</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="content-section">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="banner-label">YOUR CAMPUS, YOUR VOICE</span>
+                    <h1>Hello, <span id="welcomeName">User</span>! 👋</h1>
+                    <p>Let's make your campus a better place. Have an issue? Report it now.</p>
+                    <button class="banner-btn" onclick="showSection('report')">
+                        <i class="fas fa-plus"></i> Report New Issue
+                    </button>
+                </div>
+                <div class="banner-illustration">
+                    <i class="fas fa-city"></i>
+                    <i class="fas fa-check-circle floating-check"></i>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here's a summary of your reported issues.</p>
+                </div>
+                <button class="outline-btn" onclick="loadComplaints()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Complaints</span>
+                        <div class="stat-icon purple"><i class="fas fa-clipboard-list"></i></div>
+                    </div>
+                    <h2 id="totalCount">0</h2>
+                    <p class="stat-note">All issues reported</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <h2 id="pendingCount">0</h2>
+                    <p class="stat-note">Awaiting attention</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>In Progress</span>
+                        <div class="stat-icon blue"><i class="fas fa-tools"></i></div>
+                    </div>
+                    <h2 id="progressCount">0</h2>
+                    <p class="stat-note">Being worked on</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Resolved</span>
+                        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <h2 id="resolvedCount">0</h2>
+                    <p class="stat-note">Successfully completed</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Complaints</h2>
+                    <p>Keep track of your latest submissions.</p>
+                </div>
+                <a class="view-all" onclick="showSection('complaints')">View all <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Complaint</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                        </thead>
+                        <tbody id="recentTable">
+                        <tr>
+                            <td colspan="5" class="empty-cell">No complaints yet. Report your first issue!</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MY COMPLAINTS -->
+        <section id="complaintsSection" class="content-section hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Complaints</h2>
+                    <p>View and track all your submitted complaints.</p>
+                </div>
+                <button class="primary-small" onclick="showSection('report')">
+                    <i class="fas fa-plus"></i> New Complaint
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchComplaint" placeholder="Search complaints..." oninput="renderComplaints()">
+                </div>
+
+                <select id="statusFilter" onchange="renderComplaints()">
+                    <option value="">All Statuses</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="ASSIGNED">Assigned</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved</option>
+                    <option value="CLOSED">Closed</option>
+                </select>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Complaint</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="complaintsTable">
+                        <tr>
+                            <td colspan="6" class="empty-cell">Loading complaints...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- REPORT ISSUE -->
+        <section id="reportSection" class="content-section hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Report a Campus Issue</h2>
+                    <p>Tell us what's wrong. We'll help get it fixed.</p>
+                </div>
+            </div>
+
+            <div class="report-layout">
+                <div class="form-card">
+                    <div class="form-card-heading">
+                        <div class="form-heading-icon"><i class="fas fa-edit"></i></div>
+                        <div>
+                            <h3>Complaint Details</h3>
+                            <p>Please provide accurate information.</p>
+                        </div>
+                    </div>
+
+                    <form id="complaintForm" onsubmit="submitComplaint(event)">
+
+                        <label>Issue Title <span>*</span></label>
+                        <input type="text" id="complaintTitle" placeholder="e.g. Broken classroom fan" required>
+
+                        <label>Category <span>*</span></label>
+                        <select id="complaintCategory" required>
+                            <option value="">Select issue category</option>
+                            <option value="ELECTRICAL">Electrical</option>
+                            <option value="PLUMBING">Plumbing</option>
+                            <option value="FURNITURE">Furniture</option>
+                            <option value="SANITATION">Sanitation</option>
+                            <option value="CLEANING">Cleaning</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+
+                        <label>Location ID</label>
+                        <input type="number" id="locationId" placeholder="Enter location ID (if applicable)">
+
+                        <label>Priority</label>
+                        <select id="complaintPriority">
+                            <option value="MEDIUM">Medium</option>
+                            <option value="LOW">Low</option>
+                            <option value="HIGH">High</option>
+                            <option value="URGENT">Urgent</option>
+                        </select>
+
+                        <label>Description <span>*</span></label>
+                        <textarea id="complaintDescription" rows="5"
+                                  placeholder="Describe the issue clearly..." required></textarea>
+
+                        <label>Upload Image (Optional)</label>
+                        <div class="upload-box">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Choose an image of the issue</p>
+                            <span>PNG, JPG or JPEG</span>
+                            <input type="file" id="complaintImage" accept="image/*">
+                        </div>
+
+                        <button class="primary-btn submit-btn" type="submit">
+                            <i class="fas fa-paper-plane"></i> Submit Complaint
+                        </button>
+                    </form>
+                </div>
+
+                <div class="report-side">
+                    <div class="info-card">
+                        <div class="info-icon purple"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Reporting Tips</h3>
+                        <ul>
+                            <li>Provide a clear and descriptive title.</li>
+                            <li>Mention the exact campus location.</li>
+                            <li>Describe the issue in detail.</li>
+                            <li>Upload a photo when possible.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card blue-info">
+                        <div class="info-icon blue"><i class="fas fa-route"></i></div>
+                        <h3>What happens next?</h3>
+                        <div class="step-list">
+                            <div class="step"><span>1</span><p>Your complaint is submitted.</p></div>
+                            <div class="step"><span>2</span><p>Admin reviews and assigns it.</p></div>
+                            <div class="step"><span>3</span><p>Maintenance staff resolves it.</p></div>
+                            <div class="step"><span>4</span><p>You track the status.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profileSection" class="content-section hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Your account information.</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-cover"></div>
+                <div class="profile-details">
+                    <div class="profile-avatar" id="profileAvatar">H</div>
+                    <h2 id="profileName">User Name</h2>
+                    <p id="profileEmail">user@email.com</p>
+                    <span class="role-badge" id="profileRole">STUDENT</span>
+
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item">
+                            <span><i class="fas fa-user"></i> Full Name</span>
+                            <strong id="profileFullName">-</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <span><i class="fas fa-envelope"></i> Email</span>
+                            <strong id="profileEmailDetails">-</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <span><i class="fas fa-id-card"></i> User ID</span>
+                            <strong id="profileUserId">-</strong>
+                        </div>
+                        <div class="profile-info-item">
+                            <span><i class="fas fa-user-tag"></i> Role</span>
+                            <strong id="profileRoleDetails">-</strong>
+                        </div>
+                    </div>
+
+                    <button class="outline-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            <p>© 2026 FixMyCampus · Smart Campus Issue Management System</p>
+            <span>Made for a better campus <i class="fas fa-heart"></i></span>
+        </footer>
+
+    </main>
+</section>
+
+<!-- COMPLAINT DETAILS MODAL -->
+<div id="detailsModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <span class="small-label">COMPLAINT DETAILS</span>
+        <h2 id="modalTitle">Complaint</h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    const API = "http://localhost:8080/api";
+    let token = localStorage.getItem("fixmycampus_token");
+    let currentUser = JSON.parse(localStorage.getItem("fixmycampus_user") || "null");
+    let complaints = [];
+
+    function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast show " + type;
+        setTimeout(() => toast.className = "toast", 3500);
+    }
+
+    function showLogin() {
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("registerForm").classList.add("hidden");
+    }
+
+    function showRegister() {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("registerForm").classList.remove("hidden");
+    }
+
+    function togglePassword(id, icon) {
+        const input = document.getElementById(id);
+        input.type = input.type === "password" ? "text" : "password";
+        icon.classList.toggle("fa-eye");
+        icon.classList.toggle("fa-eye-slash");
+    }
+
+    async function login(event) {
+        event.preventDefault();
+
+        try {
+            const response = await fetch(`${API}/auth/login`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    email: document.getElementById("loginEmail").value,
+                    password: document.getElementById("loginPassword").value
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Login failed");
+            }
+
+            const data = result.data || result;
+
+            token = data.token;
+            currentUser = {
+                userId: data.userId,
+                fullName: data.fullName,
+                email: data.email,
+                role: data.role
+            };
+
+            localStorage.setItem("fixmycampus_token", token);
+            localStorage.setItem("fixmycampus_user", JSON.stringify(currentUser));
+
+            showToast("Welcome back!");
+            openApp();
+        } catch (error) {
+            showToast(error.message || "Unable to connect to backend.", "error");
+        }
+    }
+
+    async function register(event) {
+        event.preventDefault();
+
+        const requestData = {
+            fullName: document.getElementById("regName").value,
+            email: document.getElementById("regEmail").value,
+            password: document.getElementById("regPassword").value,
+            role: document.getElementById("regRole").value,
+            registrationOrEmployeeId: document.getElementById("regId").value,
+            phone: document.getElementById("regPhone").value
+        };
+
+        try {
+            const response = await fetch(`${API}/auth/register`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(requestData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Registration failed");
+            }
+
+            showToast("Account created! Please sign in.");
+            showLogin();
+        } catch (error) {
+            showToast(error.message || "Registration failed.", "error");
+        }
+    }
+
+    function openApp() {
+        if (!token || !currentUser) {
+            document.getElementById("authPage").classList.remove("hidden");
+            document.getElementById("appPage").classList.add("hidden");
+            return;
+        }
+
+        document.getElementById("authPage").classList.add("hidden");
+        document.getElementById("appPage").classList.remove("hidden");
+
+        const name = currentUser.fullName || "User";
+        const role = currentUser.role || "STUDENT";
+        const initial = name.charAt(0).toUpperCase();
+
+        document.getElementById("userName").textContent = name;
+        document.getElementById("userRole").textContent = role.replace("_", " ");
+        document.getElementById("userAvatar").textContent = initial;
+        document.getElementById("welcomeName").textContent = name.split(" ")[0];
+
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"});
+
+        document.getElementById("profileAvatar").textContent = initial;
+        document.getElementById("profileName").textContent = name;
+        document.getElementById("profileEmail").textContent = currentUser.email || "-";
+        document.getElementById("profileFullName").textContent = name;
+        document.getElementById("profileEmailDetails").textContent = currentUser.email || "-";
+        document.getElementById("profileUserId").textContent = currentUser.userId || "-";
+        document.getElementById("profileRole").textContent = role;
+        document.getElementById("profileRoleDetails").textContent = role;
+
+        loadComplaints();
+    }
+
+    function logout() {
+        if (token) {
+            fetch(`${API}/auth/logout`, {
+                method: "POST",
+                headers: {"Authorization": "Bearer " + token}
+            }).catch(() => {});
+        }
+
+        localStorage.removeItem("fixmycampus_token");
+        localStorage.removeItem("fixmycampus_user");
+
+        token = null;
+        currentUser = null;
+
+        document.getElementById("appPage").classList.add("hidden");
+        document.getElementById("authPage").classList.remove("hidden");
+
+        showToast("Logged out successfully.");
+    }
+
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("sidebar-open");
+    }
+
+    function showSection(section, element) {
+        const sections = ["dashboard", "complaints", "report", "profile"];
+
+        sections.forEach(name => {
+            document.getElementById(name + "Section").classList.add("hidden");
+        });
+
+        document.getElementById(section + "Section").classList.remove("hidden");
+
+        document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+
+        if (element) {
+            element.classList.add("active");
+        } else {
+            document.querySelectorAll(".nav-link").forEach(link => {
+                if (link.getAttribute("onclick")?.includes(`'${section}'`)) {
+                    link.classList.add("active");
+                }
+            });
+        }
+
+        const titles = {
+            dashboard: "Dashboard",
+            complaints: "My Complaints",
+            report: "Report an Issue",
+            profile: "My Profile"
+        };
+
+        document.getElementById("pageTitle").textContent = titles[section];
+
+        document.getElementById("sidebar").classList.remove("sidebar-open");
+
+        if (section === "complaints") renderComplaints();
+    }
+
+    async function loadComplaints() {
+        try {
+            const response = await fetch(`${API}/complaints/my`, {
+                headers: {"Authorization": "Bearer " + token}
+            });
+
+            if (!response.ok) {
+                if (response.status === 401 || response.status === 403) {
+                    showToast("Your session may have expired. Please login again.", "error");
+                } else {
+                    showToast("Unable to load complaints.", "error");
+                }
+                return;
+            }
+
+            const result = await response.json();
+            const data = result.data || result;
+
+            complaints = data.content || (Array.isArray(data) ? data : []);
+
+            updateDashboard();
+            renderComplaints();
+        } catch (error) {
+            showToast("Could not connect to the complaint service.", "error");
+        }
+    }
+
+    function updateDashboard() {
+        const total = complaints.length;
+
+        const pending = complaints.filter(c =>
+            ["PENDING", "SUBMITTED"].includes((c.status || "").toUpperCase())
+        ).length;
+
+        const progress = complaints.filter(c =>
+            ["ASSIGNED", "IN_PROGRESS"].includes((c.status || "").toUpperCase())
+        ).length;
+
+        const resolved = complaints.filter(c =>
+            ["RESOLVED", "CLOSED"].includes((c.status || "").toUpperCase())
+        ).length;
+
+        document.getElementById("totalCount").textContent = total;
+        document.getElementById("pendingCount").textContent = pending;
+        document.getElementById("progressCount").textContent = progress;
+        document.getElementById("resolvedCount").textContent = resolved;
+
+        const recent = complaints.slice(0, 5);
+
+        document.getElementById("recentTable").innerHTML = recent.length
+            ? recent.map(c => complaintRow(c, false)).join("")
+            : `<tr><td colspan="5" class="empty-cell">No complaints yet. Report your first issue!</td></tr>`;
+    }
+
+    function renderComplaints() {
+        const search = (document.getElementById("searchComplaint")?.value || "").toLowerCase();
+        const status = document.getElementById("statusFilter")?.value || "";
+
+        const filtered = complaints.filter(c => {
+            const title = (c.title || "").toLowerCase();
+            const matchesSearch = title.includes(search);
+            const matchesStatus = !status || (c.status || "").toUpperCase() === status;
+            return matchesSearch && matchesStatus;
+        });
+
+        document.getElementById("complaintsTable").innerHTML = filtered.length
+            ? filtered.map(c => complaintRow(c, true)).join("")
+            : `<tr><td colspan="6" class="empty-cell">No complaints found.</td></tr>`;
+    }
+
+    function complaintRow(c, showAction) {
+        const title = c.title || "Campus Issue";
+        const category = c.category || "OTHER";
+        const priority = c.priority || "MEDIUM";
+        const status = c.status || "PENDING";
+        const date = c.createdAt ? new Date(c.createdAt).toLocaleDateString("en-IN") : "-";
+
+        return `
+            <tr>
+                <td>
+                    <div class="complaint-title-cell">
+                        <div class="complaint-mini-icon"><i class="fas fa-tools"></i></div>
+                        <div>
+                            <strong>${escapeHTML(title)}</strong>
+                            <span>#${c.id ?? "-"}</span>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="category-label">${escapeHTML(category.replaceAll("_", " "))}</span></td>
+                <td><span class="priority-badge ${priority.toLowerCase()}">${escapeHTML(priority)}</span></td>
+                <td><span class="status-badge ${status.toLowerCase()}">${escapeHTML(status.replaceAll("_", " "))}</span></td>
+                <td>${date}</td>
+                ${showAction ? `<td><button class="icon-action" onclick="showDetails(${Number(c.id)})"><i class="fas fa-eye"></i></button></td>` : ""}
+            </tr>
+        `;
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char]));
+    }
+
+    async function submitComplaint(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("complaintTitle").value;
+        const description = document.getElementById("complaintDescription").value;
+        const category = document.getElementById("complaintCategory").value;
+        const priority = document.getElementById("complaintPriority").value;
+        const locationId = document.getElementById("locationId").value;
+        const imageFile = document.getElementById("complaintImage").files[0];
+
+        const complaintData = {
+            title: title,
+            description: description,
+            category: category,
+            priority: priority
+        };
+
+        if (locationId) {
+            complaintData.locationId = Number(locationId);
+        }
+
+        try {
+            let response;
+
+            if (imageFile) {
+                const formData = new FormData();
+                formData.append("complaint", new Blob([JSON.stringify(complaintData)], {
+                    type: "application/json"
+                }));
+                formData.append("image", imageFile);
+
+                response = await fetch(`${API}/complaints`, {
+                    method: "POST",
+                    headers: {"Authorization": "Bearer " + token},
+                    body: formData
+                });
+            } else {
+                response = await fetch(`${API}/complaints`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify(complaintData)
+                });
+            }
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Complaint submission failed");
+            }
+
+            showToast("Complaint submitted successfully!");
+            document.getElementById("complaintForm").reset();
+
+            await loadComplaints();
+            showSection("complaints");
+        } catch (error) {
+            showToast(error.message || "Unable to submit complaint.", "error");
+        }
+    }
+
+    function showDetails(id) {
+        const complaint = complaints.find(c => Number(c.id) === Number(id));
+
+        if (!complaint) return;
+
+        document.getElementById("modalTitle").textContent = complaint.title || "Complaint";
+
+        document.getElementById("modalBody").innerHTML = `
+            <div class="detail-item"><span>Complaint ID</span><strong>#${complaint.id ?? "-"}</strong></div>
+            <div class="detail-item"><span>Category</span><strong>${escapeHTML(complaint.category || "-")}</strong></div>
+            <div class="detail-item"><span>Priority</span><strong>${escapeHTML(complaint.priority || "-")}</strong></div>
+            <div class="detail-item"><span>Status</span><strong>${escapeHTML(complaint.status || "-")}</strong></div>
+            <div class="detail-item"><span>Location</span><strong>${escapeHTML(complaint.locationId || complaint.location?.name || "-")}</strong></div>
+            <div class="detail-description">
+                <span>Description</span>
+                <p>${escapeHTML(complaint.description || "No description available.")}</p>
+            </div>
+        `;
+
+        document.getElementById("detailsModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+        document.getElementById("detailsModal").classList.add("hidden");
+    }
+
+    document.getElementById("detailsModal").addEventListener("click", function(event) {
+        if (event.target === this) closeModal();
+    });
+
+    if (token && currentUser) {
+        openApp();
+    } else {
+        document.getElementById("authPage").classList.remove("hidden");
+        document.getElementById("appPage").classList.add("hidden");
+    }
+</script>
+
+</body>
+</html>
